@@ -1,0 +1,11 @@
+{
+  "name":"gesp-offline-toolchain",
+  "private":true,
+  "type":"module",
+  "dependencies":{
+    "@bjorn3/browser_wasi_shim":"0.4.2",
+    "@live-codes/clang-wasm":"0.3.0",
+    "@wasm-idle/llvm-core":"1.6.0",
+    "fzstd":"0.1.1"
+  }
+}

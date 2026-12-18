@@ -1,0 +1,305 @@
+@media (max-height: 630px) and (min-width: 761px) {
+  .app {
+    --y: 10px;
+  }
+  .top {
+    height: 43px;
+  }
+  .world {
+    scale: 0.8;
+    transform-origin: left top;
+    top: 88px;
+  }
+  .lower nav {
+    padding: 3px 6px;
+  }
+  .lower nav button {
+    font-size: 13px;
+    padding-inline: 10px;
+  }
+  .lower .pic {
+    width: 38px;
+    margin-top: -12px;
+  }
+  .start {
+    padding-block: 10px;
+  }
+}
+@media (max-width: 940px) {
+  .top {
+    gap: 9px;
+  }
+  .stat {
+    margin: 0;
+  }
+  .lower nav button {
+    padding-inline: 10px;
+  }
+}
+@media (max-width: 760px), (max-height: 460px) {
+  .app {
+    --y: 14px;
+    --x: 13px;
+  }
+  .top {
+    height: 38px;
+    gap: 9px;
+  }
+  .teacher,
+  .top .round {
+    height: 37px;
+    box-shadow:
+      inset 0 -2px #dbc49b,
+      0 3px #0f486f;
+  }
+  .top .round {
+    width: 37px;
+  }
+  .top .round svg {
+    width: 19px;
+  }
+  .logo {
+    font-size: 22px;
+    -webkit-text-stroke-width: 5px;
+    gap: 3px;
+    white-space: nowrap;
+  }
+  .logo .pic {
+    width: 36px;
+    height: 36px;
+  }
+  .top .teacher {
+    padding: 0 10px;
+    gap: 5px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  .teacher svg {
+    width: 17px;
+  }
+  .top .stat {
+    font-size: 16px;
+    padding-right: 10px;
+    height: 30px;
+    gap: 2px;
+  }
+  .stat .pic {
+    height: 34px;
+    width: 34px;
+  }
+  .stat small,
+  .top .sound {
+    display: none;
+  }
+  .world {
+    scale: 0.75;
+    top: 85px;
+    transform-origin: top left;
+  }
+  .lower {
+    flex-direction: column-reverse;
+    gap: 24px;
+    align-items: center;
+  }
+  .lower nav {
+    width: min(100%, 430px);
+    border-radius: 19px;
+    padding: 6px 2px 3px;
+  }
+  .lower nav button {
+    font-size: 12px;
+    flex: 1;
+    padding: 0 0 3px;
+    white-space: nowrap;
+  }
+  .lower .pic {
+    width: 39px;
+  }
+  .start {
+    padding: 11px 26px;
+    font-size: 18px;
+    align-self: flex-end;
+    gap: 7px;
+  }
+  .start svg {
+    width: 20px;
+  }
+  .screen {
+    padding: 10px;
+    gap: 13px;
+  }
+  .strip {
+    gap: 8px;
+    padding: 9px;
+    border-radius: 18px;
+    flex-wrap: wrap;
+  }
+  .strip h2 {
+    font-size: 16px;
+    gap: 5px;
+  }
+  .round {
+    width: 38px;
+    height: 38px;
+    min-height: 38px;
+  }
+  .btn {
+    font-size: 14px;
+    padding: 8px 10px;
+    gap: 5px;
+    border-radius: 11px;
+  }
+  .panel {
+    max-width: calc(100% - 16px);
+  }
+  .paper > header {
+    padding: 12px 15px;
+  }
+  .content {
+    padding: 16px 13px 20px;
+  }
+  .panel h2 {
+    font-size: 19px;
+    gap: 7px;
+  }
+  .content > .row.between {
+    font-size: 13px;
+  }
+  .stack {
+    gap: 12px;
+  }
+  .world-list img {
+    width: 66px;
+  }
+  .world-list b {
+    font-size: 14px;
+  }
+  .tile {
+    padding: 10px;
+    gap: 9px;
+  }
+  .tile small {
+    font-size: 12px;
+  }
+  .tile h3 {
+    font-size: 16px;
+  }
+  .stars .pic {
+    width: 18px;
+    height: 18px;
+  }
+  .station .tile > svg {
+    display: none;
+  }
+  .board {
+    border-radius: 21px;
+  }
+  .hide-small {
+    display: none !important;
+  }
+}
+@media (max-width: 480px) {
+  .logo .edition {
+    position: absolute;
+    left: 100%;
+    top: calc(100% - 3px);
+    transform: translateX(-55%);
+    font-size: 11px;
+    padding: 2px 6px;
+  }
+}
+@media (max-width: 365px) {
+  .logo .pic {
+    display: none;
+  }
+  .top {
+    gap: 6px;
+  }
+  .teacher svg {
+    display: none;
+  }
+  .lower nav button {
+    font-size: 11px;
+  }
+}
+@media (max-height: 540px) {
+  .lower {
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .lower nav {
+    width: min(65%, 405px);
+    padding: 2px;
+  }
+  .lower nav button {
+    font-size: 11px;
+  }
+  .lower .pic {
+    width: 29px;
+    margin-top: -13px;
+  }
+  .world {
+    scale: 0.64;
+    top: 73px;
+  }
+  .start {
+    padding: 9px 16px;
+    font-size: 16px;
+  }
+  .start svg {
+    width: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *:before,
+  *:after {
+    animation-duration: 0s !important;
+    transition: none !important;
+  }
+}
+@media (max-width: 540px) {
+  .workshop .strip .chooser,
+  .sailing .strip .chooser {
+    order: 10;
+    flex: 1 1 100%;
+    max-width: 100%;
+    height: 38px;
+    padding: 3px 12px;
+  }
+  .strip h2 {
+    white-space: normal;
+  }
+  .project .strip h2,
+  .learning .strip h2 {
+    overflow-wrap: anywhere;
+    line-height: 1.45;
+  }
+  .directory .strip small {
+    display: none;
+  }
+  .workshop .strip .round:nth-last-child(2),
+  .sailing .strip .round:nth-last-child(2) {
+    display: inline-flex;
+  }
+  .lower nav {
+    min-height: 47px;
+  }
+}
+@media (max-width: 415px) {
+  .directory .strip h2 {
+    font-size: 15px;
+  }
+  .directory .strip .btn {
+    font-size: 13px;
+  }
+  .directory .round {
+    width: 34px;
+    height: 34px;
+    min-height: 34px;
+  }
+  .directory .filters {
+    gap: 6px;
+  }
+}

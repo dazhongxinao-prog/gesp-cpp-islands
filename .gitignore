@@ -1,0 +1,11 @@
+node_modules/
+preview/
+.DS_Store
+test-results/
+/dist/
+/output/
+/*.zip
+.env
+.env.*
+!.env.example
+*.log

@@ -1,0 +1,227 @@
+.tale-frame {
+  display: grid;
+  width: min(100%, 680px);
+  grid-template-columns: 30% minmax(0, 1fr);
+  margin-inline: auto;
+  padding: 0;
+  flex: none;
+  border: 2px solid #e9bc72;
+  border-radius: 20px;
+  box-shadow:
+    0 3px #dca25d6b,
+    inset 0 0 0 3px #fff;
+  background: linear-gradient(110deg, #fff0be, #fffef3 55%, #fff5d7);
+  overflow: hidden;
+  text-align: left;
+  font-size: 16px;
+  font-weight: 650;
+  color: #263e56;
+}
+.tale-frame:hover {
+  border-color: #d4931d;
+}
+.tale-window {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background-color: #51abc1;
+  background-size: cover;
+  box-shadow: inset 0 0 0 2px #fff8cc;
+  border-radius: 17px 42px 42px 17px;
+}
+.tale-window::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#0b1e6190, transparent 50%, #14235087);
+  z-index: -1;
+}
+.tale-lights {
+  position: absolute;
+  background: #1b3159dd;
+  left: 50%;
+  translate: -50% 0;
+  top: 8px;
+  border-radius: 40px;
+  padding: 6px 12px;
+  display: flex;
+  gap: 10px;
+}
+.tale-lights i {
+  width: 10px;
+  height: 10px;
+  rotate: 45deg;
+  border-radius: 2px;
+  border: 1.5px solid #b4e8e6;
+  background: #21425f;
+}
+.tale-lights .bright {
+  background: #ffe148;
+  border-color: #fffbca;
+  box-shadow: 0 0 7px #ffc72b;
+}
+.tale-player {
+  display: flex;
+  position: absolute;
+  bottom: 4%;
+  left: 2%;
+  width: 48%;
+  height: 69%;
+  align-items: flex-end;
+  transform-origin: 50% 95%;
+  filter: drop-shadow(0 2px 0 #fffae2) drop-shadow(0 4px 2px #1d224c80);
+  scale: 0.82;
+}
+.tale-player:last-child {
+  left: auto;
+  right: 2%;
+}
+.tale-player.talking {
+  filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 5px #ffca40);
+  scale: 1.06;
+}
+.tale-player > svg,
+.tale-player .cat {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  object-fit: contain;
+}
+.tale-copy {
+  display: flex;
+  flex-direction: column;
+  padding: 13px 18px 10px;
+  gap: 7px;
+}
+.tale-heading,
+.tale-action {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #945519;
+  font-size: 15px;
+  font-weight: 850;
+}
+.tale-step {
+  margin-left: auto;
+  color: #8c6b42;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.tale-quote {
+  display: block;
+  min-height: 3.15em;
+  flex: auto;
+}
+.tale-quote b {
+  display: inline-block;
+  border-radius: 6px;
+  background: #127e85;
+  color: #fffef5;
+  font-size: 0.85em;
+  font-weight: 800;
+  padding: 1px 6px;
+  margin-right: 0.5em;
+  white-space: nowrap;
+  vertical-align: 1px;
+}
+.tale-action {
+  align-self: flex-end;
+  color: #096c83;
+  font-size: 13px;
+  gap: 2px;
+}
+.panel.tale-book {
+  width: 730px;
+}
+.tale-book .paper > header h2 {
+  font-size: 20px;
+}
+.tale-chapters {
+  display: grid;
+  grid-template-columns: 40px 1fr 40px;
+  align-items: center;
+  gap: 8px;
+}
+.tale-chapters button {
+  height: 40px;
+  display: grid;
+  place-content: center;
+  background: #fff;
+  border-radius: 50%;
+  color: #167090;
+  border: 2px solid #bde5eb;
+}
+.tale-chapters select {
+  width: 100%;
+  font-size: 15px;
+}
+.tale-book .tale-foot {
+  text-align: center;
+}
+.tale-empty {
+  margin: auto;
+  width: min(100%, 360px);
+  text-align: center;
+}
+.tale-empty svg {
+  width: 96px;
+}
+.tale-empty p {
+  margin: 10px auto;
+}
+@media (max-width: 630px) {
+  .tale-frame {
+    grid-template-columns: minmax(0, 1fr);
+    font-size: 15px;
+  }
+  .tale-window {
+    height: 88px;
+    border-radius: 17px 17px 34px 34px;
+  }
+  .tale-lights {
+    top: 50%;
+    translate: -50% -50%;
+  }
+  .tale-player {
+    width: 30%;
+    height: 95%;
+    bottom: 1%;
+    left: 4%;
+  }
+  .tale-player:last-child {
+    right: 4%;
+  }
+  .tale-copy {
+    gap: 5px;
+    padding: 8px 12px;
+  }
+  .tale-heading {
+    font-size: 14px;
+  }
+  .tale-chapters {
+    gap: 4px;
+  }
+  .tale-chapters select {
+    font-size: 14px;
+    padding-inline: 5px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tale-window {
+    transition: background-position 0.65s ease-out;
+  }
+  .tale-player {
+    transition:
+      scale 0.3s ease-out,
+      filter 0.3s ease-out;
+  }
+  .tale-player.talking {
+    animation: tale-speak 0.45s ease-out;
+  }
+  @keyframes tale-speak {
+    50% {
+      transform: translateY(-4px) rotate(-4deg);
+    }
+  }
+}

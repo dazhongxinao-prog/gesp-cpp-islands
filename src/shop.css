@@ -1,0 +1,413 @@
+.harbor.panel {
+  width: 880px;
+}
+.harbor .content {
+  gap: 13px;
+  padding: 16px 22px;
+}
+.harbor .paper > header {
+  padding-block: 11px;
+}
+.harbor .paper > header h2:before {
+  content: '';
+  width: 48px;
+  height: 38px;
+  border-radius: 8px;
+  background:
+    repeating-linear-gradient(90deg, #e94e37 0 9px, #fff2bf 9px 18px) 50% 0/100% 50% no-repeat,
+    linear-gradient(#733622, #733622) 50% 100%/35% 55% no-repeat,
+    linear-gradient(#ffd758, #ff9a24) center/85% 100% no-repeat;
+  transform: rotate(-6deg);
+  filter: drop-shadow(0 2px #87421e);
+}
+.store-tabs {
+  gap: 6px;
+}
+.store-tabs button {
+  padding: 9px 18px;
+  border-radius: 18px;
+  color: #436479;
+  background: #f2e5ca;
+}
+.store-tabs button[aria-pressed='true'] {
+  color: white;
+  background: linear-gradient(#08b8cc, #0589b6);
+  box-shadow: 0 3px #05577b;
+}
+.gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  white-space: nowrap;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+.gold i {
+  display: inline-grid;
+  place-items: center;
+  background: linear-gradient(155deg, #fff990 0, #ffd536 47%, #fb950c 55%, #ffe95c 90%);
+  box-shadow:
+    inset 0 0 0 1px #db8d00,
+    0 2px #b36411,
+    0 0 0 1px #ffdf67;
+  border: 2px solid #fff6a4;
+  border-radius: 50%;
+  width: 1.46em;
+  height: 1.46em;
+  color: #b06209;
+  text-shadow: 0 1px #fff18b;
+  font: 900 1em/1 Arial;
+}
+.wallet {
+  border-radius: 20px;
+  background: #133e58;
+  color: #fff9e8;
+  padding: 3px 15px 3px 5px;
+  font-size: 18px;
+  display: inline-flex;
+}
+.shop-layout {
+  display: grid;
+  grid-template-columns: 34% minmax(0, 1fr);
+  gap: 20px;
+  min-height: 0;
+  flex-shrink: 0;
+}
+.fitting {
+  background: #fff;
+  border: 2px solid #eadabc;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 3px #efdfbf;
+}
+.preview {
+  display: grid;
+  place-items: center;
+  position: relative;
+  isolation: isolate;
+  height: clamp(165px, 27vh, 260px);
+  background:
+    linear-gradient(#d9ffff00, #ffffff6e),
+    var(--map) center / cover;
+}
+.preview:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(ellipse at 50% 50%, #fff9ccbd 10%, transparent 69%);
+  backdrop-filter: blur(2px);
+}
+.preview:before {
+  content: '';
+  position: absolute;
+  bottom: 7%;
+  width: 72%;
+  height: 14%;
+  border: 4px solid #ffe089;
+  background: linear-gradient(#fff6c6, #ffcf58);
+  border-radius: 50%;
+  box-shadow:
+    inset 0 2px #fff,
+    0 5px #d88a22,
+    0 9px #924622;
+}
+.shop-portrait {
+  width: min(74%, 21vh);
+  animation: bob 3.4s infinite ease-in-out;
+  filter: drop-shadow(0 3px 0 white) drop-shadow(0 6px 4px #11334d66);
+}
+.harbor .pet {
+  background: transparent;
+}
+.fitting .caption {
+  display: grid;
+  justify-items: center;
+  gap: 9px;
+  padding: 13px;
+  text-align: center;
+}
+.fitting .caption h2 {
+  color: var(--item);
+}
+.fitting p,
+.shelf p {
+  font-size: 14px;
+  color: #516e7a;
+  line-height: 1.45;
+}
+.caption .btn {
+  width: 100%;
+  padding: 10px 4px;
+  white-space: nowrap;
+}
+.shelf {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  justify-content: space-between;
+}
+.merch {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  align-content: start;
+  padding: 4px 5px 7px;
+  overflow: auto;
+  max-height: clamp(302px, calc(27vh + 125px), 385px);
+  scrollbar-width: thin;
+}
+.merch.shelf-pet {
+  width: auto;
+  height: auto;
+  aspect-ratio: auto;
+  border-radius: 0;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  place-items: stretch;
+}
+.item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 18px;
+  border: 2px solid #e9d8b5;
+  box-shadow: 0 3px #e2d0a8;
+  background: linear-gradient(white, #fffaf1);
+  font-size: 14px;
+  padding: 7px 3px;
+  gap: 3px;
+}
+.item .wayfinder {
+  width: clamp(72px, 11vh, 96px);
+}
+.item .pet {
+  width: 68px;
+}
+.item .gold,
+.equipped {
+  font-size: 13px;
+}
+.item .gold {
+  color: #8c4d06;
+}
+.item .equipped {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  color: #057356;
+}
+.item[aria-pressed='true'] {
+  border-color: var(--item);
+  box-shadow: 0 3px var(--item);
+  background: linear-gradient(white, color-mix(in srgb, var(--item) 14%, white));
+}
+.shop-note {
+  text-align: center;
+}
+@media (max-width: 720px) {
+  .harbor .content {
+    padding: 12px;
+    gap: 12px;
+  }
+  .store-tabs button {
+    font-size: 14px;
+    padding: 8px;
+  }
+  .store-tabs .wallet {
+    font-size: 15px;
+    padding-right: 9px;
+  }
+  .shop-layout {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .fitting {
+    display: grid;
+    grid-template-columns: 42% 1fr;
+    align-items: stretch;
+  }
+  .fitting .preview {
+    height: 100%;
+    min-height: 142px;
+  }
+  .fitting .caption {
+    gap: 6px;
+    padding: 9px;
+  }
+  .fitting p,
+  .shelf p,
+  .shop-note {
+    font-size: 12px;
+  }
+  .fitting .caption .btn {
+    font-size: 13px;
+    padding: 6px 2px;
+    gap: 5px;
+    min-height: 39px;
+  }
+  .merch,
+  .merch.shelf-pet {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-height: min(33vh, 290px);
+    gap: 6px;
+  }
+  .item {
+    font-size: 12px;
+    border-radius: 14px;
+  }
+  .item .pet,
+  .item .wayfinder {
+    width: 56px;
+  }
+  .item .gold,
+  .item .equipped {
+    font-size: 11px;
+  }
+}
+.access-card {
+  background: #e3f6ff;
+  border: 2px solid #9fdaed;
+  border-radius: 18px;
+  padding: 12px 15px;
+}
+.access-card:has([aria-checked='true']) {
+  background: #fff3cf;
+  border-color: #e9c06a;
+}
+.access-card button {
+  padding: 0 0 6px;
+  width: 100%;
+  text-align: left;
+  min-height: 36px;
+}
+.access-card small {
+  display: block;
+}
+.toggle {
+  display: block;
+  flex: none;
+  border-radius: 22px;
+  background: #93adbc;
+  padding: 3px;
+  width: 50px;
+  box-shadow: inset 0 2px 3px #123d6333;
+}
+.toggle:after {
+  content: '';
+  display: block;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 2px 4px #133a6688;
+  transition: translate 0.2s;
+}
+[aria-checked='true'] .toggle {
+  background: #059778;
+}
+[aria-checked='true'] .toggle:after {
+  translate: 22px;
+}
+.loot {
+  border-radius: 20px;
+  padding: 5px 12px 5px 7px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 800;
+  background: #ffefb4;
+  color: #884304;
+}
+.companion {
+  position: absolute;
+  bottom: 4%;
+  left: 3%;
+  width: clamp(60px, 9%, 95px);
+  padding: 0;
+  display: grid;
+  justify-items: center;
+  z-index: 2;
+}
+.companion .pet {
+  background: transparent;
+  filter: drop-shadow(0 2px 0 white) drop-shadow(0 4px 3px #07295355);
+  animation: bob 2.6s infinite ease-in-out;
+}
+.companion span {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 6px;
+  border: 2px solid #fff9be;
+  background: #ffdc58;
+  color: #622d0d;
+  border-radius: 15px;
+  box-shadow: 0 2px #b6610c;
+  white-space: nowrap;
+  font-size: 13px;
+  margin-top: -5px;
+  position: relative;
+}
+.companion:disabled {
+  opacity: 0.86;
+}
+.companion:disabled span {
+  background: #fff1cc;
+}
+.pet-help .pet {
+  max-width: 85px;
+  flex: none;
+  background: transparent;
+}
+.pet-help .content p {
+  overflow-wrap: anywhere;
+}
+.duel-scene .foe .gems {
+  gap: 2px;
+}
+@media (max-width: 680px), (max-height: 520px) {
+  .duel-scene:has(.companion) {
+    --pos: 29%;
+  }
+  .companion {
+    width: 54px;
+    left: 1%;
+    bottom: 5%;
+  }
+  .companion span {
+    font-size: 10px;
+    padding: 1px 4px;
+    gap: 1px;
+  }
+  .meter.foe {
+    width: 38%;
+  }
+  .meter.ally {
+    width: 36%;
+  }
+  .meter b,
+  .meter span {
+    white-space: nowrap;
+  }
+  .meter > div:first-child {
+    gap: 2px;
+  }
+}
+@media (max-width: 390px) {
+  .meter.ally,
+  .meter.foe {
+    font-size: 11px;
+    padding-inline: 5px;
+  }
+  .companion {
+    width: 46px;
+  }
+  .duel-scene .foe .gems {
+    gap: 1px;
+  }
+}
+.merch.shelf-skin {
+  max-height: none;
+}

@@ -1,0 +1,466 @@
+.prologue {
+  display: grid;
+  place-items: center;
+  position: relative;
+  isolation: isolate;
+  color: white;
+  height: 100%;
+  overflow: auto;
+  background: linear-gradient(150deg, #0a2950, #125d81);
+  --comic-ink: #112e49;
+  --book-width: min(94vw, 150vh, 1500px);
+}
+.prologue:before,
+.prologue:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+.prologue:before {
+  background:
+    linear-gradient(135deg, #003368bf, #003753de),
+    var(--chart) center / cover;
+  filter: blur(3px);
+}
+.prologue:after {
+  opacity: 0.33;
+  background: radial-gradient(#8eeafb7a 1px, transparent 1.4px) 0 0/8px 8px;
+}
+.book {
+  width: var(--book-width);
+  padding: 2vh 0;
+  display: grid;
+  gap: 2.5vh;
+}
+.story-header,
+.story-name,
+.story-skip,
+.story-foot,
+.read-on,
+.chapters {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.story-header,
+.story-foot {
+  justify-content: space-between;
+}
+.story-header {
+  padding: 0 6px;
+}
+.story-name {
+  font-size: clamp(24px, 3.4vw, 46px);
+  font-weight: 1000;
+  line-height: 1;
+  color: #fff4bd;
+  -webkit-text-stroke: 7px var(--comic-ink);
+  paint-order: stroke fill;
+  filter: drop-shadow(0 4px #09243c);
+}
+.story-name .pic {
+  width: 1.53em;
+  height: 1.53em;
+}
+.story-name small {
+  font-size: 13px;
+  -webkit-text-stroke: 0;
+  color: #6f360d;
+  border-radius: 12px;
+  background: #ffda56;
+  padding: 5px 9px;
+}
+.story-skip {
+  padding: 8px 15px;
+  font-size: 16px;
+  color: #fffbe1;
+  background: #0024499c;
+  border: 1px solid #85dce8;
+  border-radius: 40px;
+  gap: 4px;
+}
+.comic {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  background: #fff6d8;
+  padding: clamp(6px, 1vw, 14px);
+  gap: clamp(5px, 0.75vw, 12px);
+  border-radius: 14px;
+  box-shadow:
+    0 0 0 4px #10263a,
+    0 9px 0 #10263a,
+    0 16px 16px #091a35af;
+  overflow: hidden;
+}
+.frame {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: #2186ae;
+  border: 4px solid var(--comic-ink);
+  border-radius: 4px;
+  aspect-ratio: 0.74;
+  padding: 0;
+  width: 100%;
+  container-type: inline-size;
+  transition:
+    filter 0.45s,
+    opacity 0.4s;
+}
+.frame.coming {
+  filter: grayscale(0.67) brightness(0.76) saturate(0.75);
+}
+.frame:hover,
+.frame:focus-visible {
+  filter: none;
+}
+.frame:active {
+  scale: 1 !important;
+}
+.frame .speech {
+  position: absolute;
+  z-index: 3;
+  left: 9%;
+  top: 17%;
+  font-weight: 1000;
+  font-size: 6.35cqw;
+  color: #17283b;
+  line-height: 1.35;
+  background: white;
+  border: 1cqw solid #192a3f;
+  border-radius: 55%;
+  padding: 5.6% 7.5%;
+  box-shadow: 0 0.8cqw #172c4880;
+  rotate: -5deg;
+}
+.speech:after,
+.speech:before {
+  content: '';
+  position: absolute;
+  top: 91%;
+  left: 42%;
+  width: 15%;
+  height: 34%;
+  clip-path: polygon(0 0, 100% 0, 19% 100%);
+  background: #192a3f;
+}
+.speech:after {
+  background: white;
+  top: 85%;
+  height: 31%;
+  width: 13%;
+  left: 42.4%;
+}
+.showing .speech {
+  animation: talk 0.36s ease-out both;
+}
+@keyframes talk {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.3;
+  }
+  65% {
+    transform: scale(1.06);
+  }
+}
+.page-no {
+  position: absolute;
+  top: -1%;
+  left: -1%;
+  font-size: 4.9cqw;
+  font-weight: 1000;
+  line-height: 1;
+  padding: 3% 9% 3% 6%;
+  background: #ffd649;
+  color: var(--comic-ink);
+  border: 1cqw solid var(--comic-ink);
+  transform: skew(-18deg);
+  box-shadow: 0 0.8cqw #102b474a;
+}
+.page-no i {
+  font-size: 1.3em;
+  margin-right: 1cqw;
+}
+.story-sky,
+.coast {
+  inset: 0;
+  position: absolute;
+  background: linear-gradient(#049ae6, #83e8ff 48%, #fffbd2 72%, #049ae6);
+}
+.story-sky svg {
+  height: 100%;
+  width: 100%;
+}
+.deck {
+  position: absolute;
+  inset: 31% -1% 2%;
+  animation: sailing 4s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+.sail {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+}
+.onboard {
+  position: absolute;
+  width: 64%;
+  bottom: 20%;
+  left: 38%;
+  rotate: 6deg;
+}
+.cabin-cat {
+  width: 40%;
+  position: absolute;
+  left: 3%;
+  bottom: 19%;
+  rotate: -12deg;
+}
+.hull {
+  position: absolute;
+  inset: auto 0 -4%;
+  width: 100%;
+  height: 32%;
+}
+.surf {
+  position: absolute;
+  bottom: -7%;
+  left: -8%;
+  width: 128%;
+  height: 14%;
+  rotate: -5deg;
+  background: radial-gradient(ellipse at 50% 100%, #04bfe5 63%, #e6ffff 64% 69%, transparent 70%) 0 0/28% 100%;
+  animation: swell 4s linear infinite;
+}
+@keyframes sailing {
+  50% {
+    transform: translateY(-3%) rotate(-2.8deg);
+  }
+}
+@keyframes swell {
+  to {
+    background-position-x: 78%;
+  }
+}
+.coast {
+  background: var(--chart) center/cover;
+}
+.panel-1 .coast {
+  background-position: 28% center;
+}
+.panel-1 .speech {
+  top: 14%;
+  left: 22%;
+  rotate: 6deg;
+}
+.panel-1 .speech:before,
+.panel-1 .speech:after {
+  left: 64%;
+}
+.course-line {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  filter: drop-shadow(0 2px 1px #502904ad);
+}
+.destination {
+  position: absolute;
+  left: 47%;
+  top: 51%;
+  translate: -50% -100%;
+  filter: drop-shadow(0 3px 1px #39223b99);
+}
+.destination svg {
+  width: 14cqw;
+  height: 14cqw;
+}
+.arrival {
+  position: absolute;
+  left: 31%;
+  bottom: 2%;
+  width: 45%;
+  rotate: 6deg;
+  filter: drop-shadow(0 3px #fff) drop-shadow(0px 5px 4px #00294a9d);
+}
+.arrival .pic {
+  width: 100%;
+  height: auto;
+}
+.panel-1.showing .arrival {
+  animation: approach 2.35s ease-out both;
+}
+@keyframes approach {
+  from {
+    transform: translate(-75%, 32%) rotate(-20deg);
+  }
+  to {
+    transform: translate(0, 0);
+  }
+}
+.panel-2 .coast {
+  background-position: 78% center;
+  filter: blur(1px);
+}
+.shoal {
+  position: absolute;
+  bottom: -10%;
+  inset-inline: -30%;
+  height: 44%;
+  background:
+    radial-gradient(#e5a54c 1%, transparent 7%) 0 0/27px 21px,
+    linear-gradient(155deg, #fff4b8, #ec9e46);
+  border-radius: 50% 75% 0 0;
+  border-top: 7px solid #fff4db;
+  rotate: 6deg;
+}
+.panel-2 .speech {
+  top: 15%;
+  left: auto;
+  right: 5%;
+  max-width: 68%;
+  rotate: 4deg;
+}
+.panel-2 .speech:before,
+.panel-2 .speech:after {
+  left: 66%;
+}
+.landing {
+  position: absolute;
+  left: -1%;
+  width: 63%;
+  bottom: 19%;
+}
+.guardian {
+  width: 56%;
+  position: absolute;
+  right: 0;
+  bottom: 3%;
+  rotate: -6deg;
+}
+.landing,
+.guardian {
+  filter: drop-shadow(0 4px #fff5c8) drop-shadow(0 5px 4px #5e2c2a7d);
+}
+.panel-2.showing .landing {
+  animation: leap 0.43s ease-out both;
+}
+@keyframes leap {
+  from {
+    transform: translate(-83%, -23%) rotate(-26deg);
+  }
+  75% {
+    transform: translate(2%, 4%) rotate(6deg);
+  }
+}
+.story-foot {
+  padding: 0 6px;
+  margin-top: 6px;
+}
+.story-foot p {
+  font-size: clamp(16px, 1.6vw, 24px);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-shadow: 0 2px #072e52;
+}
+.chapters {
+  gap: 0;
+}
+.chapters button {
+  height: 36px;
+  padding: 0 5px;
+}
+.chapters button:before {
+  content: '';
+  display: block;
+  background: #8abee0;
+  border-radius: 16px;
+  width: 13px;
+  height: 12px;
+}
+.chapters .current:before {
+  background: #ffdd60;
+  width: 30px;
+}
+.read-on {
+  justify-content: center;
+  white-space: nowrap;
+  border-radius: 40px;
+  padding: 10px 28px;
+  font-size: clamp(16px, 1.6vw, 25px);
+  color: #713003;
+  background: linear-gradient(#ffed83, #ffb21b);
+  border: 3px solid #fff6d0;
+  box-shadow:
+    inset 0 -4px #fa8317,
+    0 4px #b4510f;
+  gap: 8px;
+  font-weight: 1000;
+}
+.read-on:hover {
+  filter: brightness(1.1);
+}
+@media (max-aspect-ratio: 1/1) {
+  .book {
+    width: min(94vw, 46vh);
+    gap: 1.7vh;
+  }
+  .comic {
+    grid-template-columns: 1fr;
+  }
+  .frame:not(.showing) {
+    display: none;
+  }
+  .story-name {
+    gap: 6px;
+    font-size: 22px;
+  }
+  .story-name small {
+    font-size: 11px;
+  }
+  .story-skip {
+    font-size: 13px;
+    padding: 6px 10px;
+  }
+  .story-foot {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .story-foot p {
+    order: -1;
+    width: 100%;
+    min-height: 2.8em;
+    line-height: 1.4;
+    font-size: 16px;
+  }
+  .read-on {
+    font-size: 16px;
+    padding: 8px 16px;
+  }
+}
+@media (max-height: 540px) and (min-aspect-ratio: 1/1) {
+  .book {
+    width: min(94vw, 147vh);
+    gap: 1.5vh;
+  }
+  .story-name {
+    font-size: 18px;
+  }
+  .story-skip {
+    font-size: 13px;
+    padding: 3px 9px;
+  }
+  .story-foot p {
+    font-size: 13px;
+  }
+  .read-on {
+    font-size: 14px;
+    padding: 4px 12px;
+  }
+  .chapters {
+    display: none;
+  }
+}

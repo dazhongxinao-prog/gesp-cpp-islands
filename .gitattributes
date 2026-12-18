@@ -1,0 +1,5 @@
+# Treat the embedded compiler and worker as generated data in GitHub reviews.
+src/compiler/*.generated.js -diff -text linguist-generated=true
+*.png binary
+*.webp binary
+*.mp3 binary
